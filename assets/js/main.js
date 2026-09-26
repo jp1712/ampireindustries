@@ -103,8 +103,8 @@
    */
   function aosInit() {
     AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
+      duration: 320,
+      easing: 'ease-out-cubic',
       once: true,
       mirror: false
     });
@@ -140,7 +140,154 @@
     });
   }
 
+  /**
+   * Init Bootstrap tooltips for elements with data-bs-toggle="tooltip"
+   */
+  function initTooltips() {
+    try {
+      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+      tooltipTriggerList.forEach(function (el) {
+        try { new bootstrap.Tooltip(el); } catch (e) { /* ignore if bootstrap Tooltip not present */ }
+      });
+    } catch (e) { /* ignore */ }
+  }
+  window.addEventListener('load', initTooltips);
+
   window.addEventListener("load", initSwiper);
+
+  // Populate contact modal product select and wire modal prefilling
+  function initContactModal() {
+    try {
+      const select = document.getElementById('contact-product-select');
+      if (!select) return;
+      // Clear any existing options
+      select.innerHTML = '';
+      const productsList = (typeof window !== 'undefined' && Array.isArray(window.products)) ? window.products : [];
+      // Add placeholder
+      const placeholder = document.createElement('option');
+      placeholder.value = '';
+      placeholder.textContent = 'Select product (or open from product page)';
+      select.appendChild(placeholder);
+      productsList.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.name || p.id;
+        select.appendChild(opt);
+      });
+
+      const contactModalEl = document.getElementById('contactModal');
+      if (!contactModalEl) return;
+      contactModalEl.addEventListener('show.bs.modal', function (event) {
+        try {
+          const trigger = event.relatedTarget;
+          const pid = trigger && trigger.dataset ? trigger.dataset.productId : null;
+          const pname = trigger && trigger.dataset ? trigger.dataset.productName : null;
+          const idEl = document.getElementById('contact-product-id');
+          const nameEl = document.getElementById('contact-product-name');
+          const qtyEl = document.getElementById('contact-quantity');
+          const prodSelect = document.getElementById('contact-product-select');
+          const conductor = document.getElementById('contact-conductor');
+          const voltage = document.getElementById('contact-voltage');
+
+          // Prefill hidden fields
+          if (idEl) idEl.value = pid || '';
+          if (nameEl) nameEl.value = pname || '';
+
+          // If product id present, select it in dropdown
+          if (pid && prodSelect) {
+            prodSelect.value = pid;
+          }
+
+          // If pid matched a product, prefill conductor/voltage selects
+          const prod = productsList.find(x => String(x.id) === String(pid)) || null;
+          const conductorOptions = (prod && prod.material) ? [prod.material] : Array.from(new Set(productsList.map(p => p.material).filter(Boolean)));
+          const voltageOptions = (prod && prod.voltage) ? [prod.voltage] : Array.from(new Set(productsList.map(p => p.voltage).filter(Boolean)));
+
+          if (conductor) {
+            conductor.innerHTML = '';
+            conductorOptions.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; conductor.appendChild(o); });
+            if (prod && prod.material) conductor.value = prod.material;
+          }
+          if (voltage) {
+            voltage.innerHTML = '';
+            voltageOptions.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; voltage.appendChild(o); });
+            if (prod && prod.voltage) voltage.value = prod.voltage;
+          }
+
+          // If the user opened modal from product-detail page (no trigger), try to use hidden fields already set
+          if (!pid && prodSelect && idEl && idEl.value) {
+            prodSelect.value = idEl.value;
+          }
+
+        } catch (e) { /* ignore */ }
+      });
+    } catch (e) { /* ignore */ }
+  }
+  window.addEventListener('load', initContactModal);
+
+  // AJAX submit for contact/quote form (keeps user on page, shows feedback, auto-closes modal)
+  function initContactFormAjax() {
+    try {
+      const form = document.getElementById('quote-form');
+      if (!form) return;
+      // If the form action targets web3forms (external email service), do not intercept — allow native submit
+      const actionUrl = (form.getAttribute('action') || '').toLowerCase();
+      if (actionUrl.includes('web3forms.com') || actionUrl.includes('app.web3forms.com')) return;
+
+      form.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        const modal = form.closest('.modal');
+        const submitBtn = form.querySelector('button[type="submit"]') || document.querySelector('button[form="quote-form"]');
+        const originalBtnText = submitBtn ? submitBtn.innerHTML : null;
+
+        // ensure a feedback container exists
+        let feedback = modal ? modal.querySelector('.ajax-feedback') : null;
+        if (!feedback) {
+          feedback = document.createElement('div');
+          feedback.className = 'ajax-feedback mb-3';
+          form.parentNode.insertBefore(feedback, form);
+        }
+        feedback.innerHTML = '';
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Sending...';
+        }
+
+        try {
+          const data = new FormData(form);
+          const response = await fetch(form.action || 'forms/contact.php', { method: 'POST', body: data });
+          if (!response.ok) throw new Error('Server error');
+          let json = null;
+          try { json = await response.json(); } catch (e) { /* not JSON */ }
+
+          // Show success
+          const successMsg = (json && json.message) ? json.message : 'Request sent — we will contact you shortly.';
+          feedback.innerHTML = `<div class="alert alert-success" role="alert">${successMsg}</div>`;
+
+          // Reset form (keep product selection if user prefers)
+          form.reset();
+
+          // Auto-close modal after short delay
+          setTimeout(() => {
+            try {
+              if (modal) {
+                const bsModal = bootstrap.Modal.getInstance(modal) || new bootstrap.Modal(modal);
+                bsModal.hide();
+              }
+            } catch (e) { /* ignore */ }
+            feedback.innerHTML = '';
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalBtnText; }
+          }, 2200);
+        } catch (err) {
+          console.error('Contact form AJAX submit failed', err);
+          feedback.innerHTML = `<div class="alert alert-danger" role="alert">Submission failed. Please try again or email us directly at ampireindustries@gmail.com</div>`;
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalBtnText; }
+        }
+      });
+    } catch (e) { /* ignore */ }
+  }
+  window.addEventListener('load', initContactFormAjax);
 
   /**
    * Init isotope layout and filters

@@ -1,193 +1,142 @@
-// products-data.js
-const products = [
+// assets/js/products/product-data.js
+window.products = [
   {
     id: "1",
-    name: "Copper Electrical Wire",
-    category: "Electrical Wire",
-    description: "High-quality copper electrical wire suitable for industrial and residential applications.",
-    features: [
-      "100% pure copper conductor",
-      "High conductivity",
-      "Flexible insulation",
-      "Durable and fire-resistant"
-    ],
+    name: "Bare Rectangular Strip & Wire",
+    category: "Bare Wire",
+    description: "Bare copper and aluminium strip and wire for electrical, transformer, and industrial applications.",
+    material: "Copper / Aluminium",
+    voltage: "600/1100V",
+    availability: "Ready stock and custom lengths",
     images: [
       "assets/img/products/1.jpg",
-      "assets/img/products/2.jpg",
-      "assets/img/products/3.jpg"
+      "assets/img/products/2.jpg"
     ],
-    specifications: [
-      { property: "Conductor", value: "Pure Copper" },
-      { property: "Insulation", value: "PVC" },
-      { property: "Voltage Rating", value: "600/1100V" }
-    ],
-    applications: [
-      { property: "Use Case", value: "Residential wiring" },
-      { property: "Industry", value: "Commercial buildings" }
+    features: [
+      "High conductivity copper and aluminium options",
+      "Precision temper and size control",
+      "Suitable for transformer and industrial wiring",
+      "Available in annealed, half hard, and hard tempers"
     ],
     standards: [
-      { property: "IS Standard", value: "IS 694" },
-      { property: "IEC Standard", value: "IEC 60227" }
+      { property: "Copper Standard", value: "IEC-60317-12 / NEMA MW-15" },
+      { property: "Aluminium Standard", value: "EC Grade" }
     ],
-    faqs: [
-      { q: "Is this wire flame resistant?", a: "Yes, it is fire-resistant and complies with IS standards." },
-      { q: "Can it be used outdoors?", a: "Yes, when routed in protective conduit." }
+    specTables: [
+      {
+        title: "Bare Copper Rectangular Strip & Wire",
+        headers: ["Temper", "Size Range", "Type of Copper"],
+        rows: [
+          ["Annealed (soft)", "Area: 3 - 75 sq. mm", "Grade: ETP & OFC"],
+          ["Half Hard", "Min. Size: 4 x 2 mm", "Copper Purity: 99.97% (min)"],
+          ["Hard", "Max Size: 20 x 4 mm", "Conductivity (%IACS): 100% (min)"]
+        ]
+      },
+      {
+        title: "Bare Aluminium Rectangular Strip & Wire",
+        headers: ["Temper", "Size Range", "Type of Aluminium"],
+        rows: [
+          ["Annealed (soft)", "Area: 3 - 75 sq. mm", "Grade: EC Grade"],
+          ["Half Hard", "Min. Size: 2 x 3 mm", "Aluminium Purity: 99.5% (min)"],
+          ["Hard", "Max Size: 25 x 5 mm", "Conductivity (%IACS): 61.5% (min)"]
+        ]
+      }
     ]
   },
   {
     id: "2",
-    name: "Aluminum Power Cable",
-    category: "Power Cable",
-    description: "Lightweight and cost-effective aluminum power cable for energy transmission and distribution.",
-    features: [
-      "Aluminum conductor with high tensile strength",
-      "Corrosion-resistant coating",
-      "UV resistant insulation",
-      "Easy installation"
-    ],
+    name: "Double Fibreglass Covered Wire",
+    category: "DFGC Wire",
+    description: "High-temperature fiberglass covered copper and aluminium wire with premium insulation for demanding applications.",
+    material: "Copper / Aluminium",
+    voltage: "Up to 200°C",
+    availability: "Made to order, fast lead times",
     images: [
       "assets/img/products/5.jpg",
       "assets/img/products/6.jpg"
     ],
-    specifications: [
-      { property: "Conductor", value: "Aluminium" },
-      { property: "Insulation", value: "XLPE" },
-      { property: "Voltage Rating", value: "Up to 33kV" }
-    ],
-    applications: [
-      { property: "Use Case", value: "Energy distribution" },
-      { property: "Industry", value: "Power plants, utilities" }
+    features: [
+      "Glass fibre insulation for thermal stability",
+      "Suitable for high-temperature and electrical applications",
+      "Available in round and flat wire formats",
+      "Meets international DFGC standards"
     ],
     standards: [
-      { property: "IS Standard", value: "IS 1554" },
-      { property: "IEC Standard", value: "IEC 60502" }
+      { property: "Standards", value: "IEC-60317-31 / IS-13730-31 / IEC-60317-32 / IS-13730-32 / IEC-60317-33 / IS-13730-33" }
     ],
-    faqs: [
-      { q: "Is aluminum safe for wiring?", a: "Yes, it’s widely used for power distribution due to its cost efficiency." },
-      { q: "What are its advantages over copper?", a: "It’s lighter and cheaper, but requires larger cross-sectional area." }
+    specTables: [
+      {
+        title: "DFGC Copper & Aluminium Wire",
+        headers: ["Temp Class", "Type of Insulation", "Size Range", "Specification"],
+        rows: [
+          ["'F', 155°C", "Single / Double Layer of Glass Fibre Yarn & Impregnated with Class F / H / C Varnish", "Round Wire: 1 - 5 mm; Flat Wire: Min. 4 x 2 mm; Max Size: 20 x 4 mm", "IEC-60317-31 / IS-13730-31 / IEC-60317-32 / IS-13730-32"],
+          ["'C', 200°C", "Single / Double Layer of Glass Fibre Yarn & Impregnated with Class F / H / C Varnish", "Round Wire: 1 - 5 mm; Flat Wire: Min. 4 x 2 mm; Max Size: 20 x 4 mm", "IEC-60317-33 / IS-13730-33 / NEMA MW 41 & 43.5"]
+        ]
+      }
     ]
   },
   {
-    id: "wire-003",
-    name: "Flexible Control Wire",
-    category: "Control Wire",
-    description: "Flexible control wires ideal for machinery and automation systems.",
-    features: [
-      "Multi-stranded copper conductor",
-      "Heat and oil resistant insulation",
-      "Excellent bending performance",
-      "Complies with IS/IEC standards"
-    ],
+    id: "3",
+    name: "Enamelled Rectangular Strip & Wire",
+    category: "Enamelled Wire",
+    description: "Enamelled copper and aluminium rectangular strip and wire, designed for reliable thermal and electrical performance.",
+    material: "Copper / Aluminium",
+    voltage: "600/1100V",
+    availability: "Ready for dispatch",
     images: [
-      "assets/img/products/7.jpg",
       "assets/img/products/8.jpg",
       "assets/img/products/9.jpg"
     ],
-    specifications: [
-      { property: "Conductor", value: "Stranded Copper" },
-      { property: "Insulation", value: "PVC/XLPE" }
-    ],
-    applications: [
-      { property: "Use Case", value: "Automation systems" },
-      { property: "Industry", value: "Machinery and robotics" }
+    features: [
+      "Class-based enamel insulation",
+      "High temperature stability",
+      "Precise round and flat wire dimensions",
+      "Suitable for motors, transformers, and inductors"
     ],
     standards: [
-      { property: "IS Standard", value: "IS 694" },
-      { property: "IEC Standard", value: "IEC 60245" }
+      { property: "Standards", value: "IEC-60317-18 / IS-13730-16 / IEC-60317-28 / IS-13730-28 / IEC-60317-29 / IS-13730-29 / NEMA MW-26" }
     ],
-    faqs: [
-      { q: "Is this wire flexible?", a: "Yes, it is designed for high flexibility in moving machinery." }
+    specTables: [
+      {
+        title: "Enamelled Rectangular Copper & Aluminium Strip",
+        headers: ["Temp Class", "Type of Insulation", "Size Range", "Specification"],
+        rows: [
+          ["'B', 105°C / 120°C", "Polyvinyl Acetal (PVA / PVF)", "Area: 3 - 75 sq. mm", "IEC-60317-18 / NEMA MW-18"],
+          ["'F', 155°C", "Polyester", "Min. Size: 3 x 1 mm (Cu); 3 x 2 mm (Al)", "IEC-60317-16 / IS-13730-16"],
+          ["'H', 180°C", "Polyesterimide", "Max Size: 20 x 4 mm", "IEC-60317-28 / IS-13730-28"],
+          ["'C', 200°C", "Polyesterimide (base coat) + Polyamide-imide (top coat)", "Max Size: 20 x 4 mm", "IEC-60317-29 / IS-13730-29 / NEMA MW-26"]
+        ]
+      }
     ]
   },
   {
-    id: "wire-004",
-    name: "Industrial Coaxial Cable",
-    category: "Coaxial Cable",
-    description: "Premium coaxial cables for high-frequency industrial and communication applications.",
-    features: [
-      "Low signal loss",
-      "High-frequency performance",
-      "Shielded to reduce interference",
-      "Durable PVC jacket"
-    ],
+    id: "4",
+    name: "Paper Covered Wire",
+    category: "Paper Covered Wire",
+    description: "Kraft-paper insulated copper and aluminium wire for thermal protection and safety.",
+    material: "Copper / Aluminium",
+    voltage: "105°C",
+    availability: "Custom-built on demand",
     images: [
       "assets/img/products/10.jpg",
       "assets/img/products/11.jpg"
     ],
-    specifications: [
-      { property: "Impedance", value: "50/75 Ohm" },
-      { property: "Shielding", value: "Braided Copper" }
-    ],
-    applications: [
-      { property: "Use Case", value: "Signal transmission" },
-      { property: "Industry", value: "Telecom and broadcast" }
-    ],
-    standards: [
-      { property: "IEC Standard", value: "IEC 61196" }
-    ],
-    faqs: [
-      { q: "What is the max frequency supported?", a: "Up to 3 GHz depending on model." }
-    ]
-  },
-  {
-    id: "wire-005",
-    name: "Armored Power Cable",
-    category: "Power Cable",
-    description: "Robust armored power cables for underground and outdoor installations.",
     features: [
-      "Galvanized steel armor",
-      "Fire and water resistant insulation",
-      "Suitable for harsh environments",
-      "High mechanical strength"
-    ],
-    images: [
-      "assets/img/products/14.jpg",
-      "assets/img/products/15.jpg",
-      "assets/img/products/16.jpg"
-    ],
-    specifications: [
-      { property: "Conductor", value: "Aluminium" },
-      { property: "Armour", value: "Galvanized Steel Strip" }
-    ],
-    applications: [
-      { property: "Use Case", value: "Underground wiring" },
-      { property: "Industry", value: "Heavy industries, utilities" }
+      "Kraft paper insulation for thermal protection",
+      "Ideal for equipment requiring secure insulation",
+      "Reliable for electrical and industrial applications"
     ],
     standards: [
-      { property: "IS Standard", value: "IS 1554" }
+      { property: "Standards", value: "IEC-60317-27 / IS-13730-27 / NEMA MW 31 & 33" }
     ],
-    faqs: [
-      { q: "Can it be buried directly?", a: "Yes, it is designed for direct burial and harsh conditions." }
-    ]
-  },
-  {
-    id: "wire-006",
-    name: "Instrumentation Cable",
-    category: "Instrumentation",
-    description: "Accurate and reliable instrumentation cables for signal and control transmission.",
-    features: [
-      "Twisted pair design",
-      "Shielded for noise reduction",
-      "High flexibility",
-      "Complies with international standards"
-    ],
-    images: [
-      "assets/img/products/17.jpg",
-      "assets/img/products/18.jpg"
-    ],
-    specifications: [
-      { property: "Pairs", value: "2C to 24C" },
-      { property: "Shield", value: "Aluminium Mylar Tape" }
-    ],
-    applications: [
-      { property: "Use Case", value: "Signal transmission" },
-      { property: "Industry", value: "Automation and process control" }
-    ],
-    standards: [
-      { property: "IEC Standard", value: "IEC 60502-1" }
-    ],
-    faqs: [
-      { q: "Is it suitable for noisy environments?", a: "Yes, the shielding reduces EMI and ensures signal integrity." }
+    specTables: [
+      {
+        title: "Paper Covered Copper & Aluminium Wire",
+        headers: ["Temp Class", "Type of Insulation", "Size Range", "Specification"],
+        rows: [
+          ["105°C", "Kraft Paper", "Round Wire: 1 - 5 mm; Min Size: 3 x 2 mm; Max Size: 20 x 5 mm", "IEC-60317-27 / IS-13730-27 / NEMA MW 31 & 33"]
+        ]
+      }
     ]
   }
 ];
