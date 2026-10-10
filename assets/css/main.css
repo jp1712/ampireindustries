@@ -1,20 +1,24 @@
-/**
-* Template Name: Dewi
-* Template URL: https://bootstrapmade.com/dewi-free-multi-purpose-html-template/
-* Updated: Aug 07 2024 with Bootstrap v5.3.3
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-
 /*--------------------------------------------------------------
 # Font & Color Variables
 # Help: https://bootstrapmade.com/color-system/
 --------------------------------------------------------------*/
 /* Fonts */
 :root {
-  --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --heading-font: "Raleway",  sans-serif;
-  --nav-font: "Inter",  sans-serif;
+  --default-font: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --heading-font: "Raleway", "Segoe UI", sans-serif;
+  --nav-font: "Inter", "Segoe UI", sans-serif;
+
+  --brand-primary: #5E1123;
+  --brand-primary-dark: #460B19;
+  --brand-secondary: #A88A4A;
+  --brand-highlight: #EEDA96;
+  --brand-surface: #F7F5F2;
+  --brand-surface-strong: #F1E6D0;
+  --brand-border: rgba(168, 138, 74, 0.35);
+  --brand-background: #FFFFFF;
+  --brand-text: #1F1F1F;
+  --brand-text-soft: #5C5C5C;
+  --brand-shadow: rgba(94, 17, 35, 0.12);
 }
 
 /* Product Detail small components */
@@ -32,7 +36,7 @@
 
 /* Swiper navigation styling for gallery */
 .swiper-button-next, .swiper-button-prev {
-  color: #2f7a45;
+  color: var(--brand-primary);
   width: 44px; height: 44px; border-radius: 8px; background: rgba(255,255,255,0.92); box-shadow: 0 6px 18px rgba(0,0,0,0.08);
   display: flex; align-items: center; justify-content: center;
 }
@@ -66,36 +70,37 @@
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
 :root { 
-  --background-color: #ffffff; /* Background color for the entire website, including individual sections */
-  --default-color: #444444; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #428058; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #57b252; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-  --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
+  --background-color: var(--brand-background); /* Background color for the entire website, including individual sections */
+  --default-color: #2d2d2d; /* Default color used for the majority of the text content across the entire website */
+  --heading-color: var(--brand-primary); /* Color for headings, subheadings and title throughout the website */
+  --accent-color: var(--brand-primary); /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --accent-color-strong: var(--brand-primary-dark);
+  --surface-color: var(--brand-surface); /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
   --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
 }
 
 /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
 :root {
   --nav-color: #ffffff;  /* The default color of the main navmenu links */
-  --nav-hover-color: #57b252; /* Applied to main navmenu links when they are hovered over or active */
+  --nav-hover-color: var(--brand-highlight); /* Applied to main navmenu links when they are hovered over or active */
   --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
   --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
   --nav-dropdown-color: #333333; /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #57b252; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-dropdown-hover-color: var(--brand-primary); /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
 }
 
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
 
 .light-background {
-  --background-color: #f1f4fa;
+  --background-color: #f8f4ee;
   --surface-color: #ffffff;
 }
 
 .dark-background {
-  --background-color: #1f2f24;
+  --background-color: #1a0b14;
   --default-color: #ffffff;
   --heading-color: #ffffff;
-  --surface-color: #2f4d3a;
+  --surface-color: #4f1429;
   --contrast-color: #ffffff;
 }
 
@@ -120,8 +125,43 @@ a {
 }
 
 a:hover {
-  color: color-mix(in srgb, var(--accent-color), transparent 25%);
+  color: var(--accent-color-strong);
   text-decoration: none;
+}
+
+.btn-success,
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active,
+.btn-success:visited {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--contrast-color);
+  box-shadow: none;
+}
+
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active {
+  background-color: var(--brand-primary-dark);
+  border-color: var(--brand-primary-dark);
+}
+
+.btn-outline-light,
+.btn-outline-light:hover,
+.btn-outline-light:focus,
+.btn-outline-light:active {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+}
+
+.btn-outline-light:hover,
+.btn-outline-light:focus,
+.btn-outline-light:active {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
 }
 
 h1,
@@ -274,75 +314,62 @@ h6 {
   --heading-color: #ffffff;
   color: var(--default-color);
   background-color: var(--background-color);
-  padding: 20px 0;
+  padding: 10px 0;
+  min-height: 70px;
   transition: all 0.5s;
   z-index: 997;
 }
 
 .header .logo {
   line-height: 1;
-  /* logo container keeps a small baseline height so nav/menu layout doesn't change */
-  position: relative; /* containing block for absolutely positioned img */
-  height: 72px; /* baseline height to visually accommodate larger logo without shifting nav */
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  padding-left: 24px; /* prevent logo from touching the viewport edge */
-  overflow: visible; /* allow larger logo to overflow without pushing siblings */
+  justify-content: flex-start;
+  flex-shrink: 0;
+  min-width: 110px;
+  max-width: 180px;
+  overflow: visible;
 }
 
 .header .logo img,
 .header .logo .site-logo {
-  /* remove image from normal flow so it won't affect menu height */
-  position: absolute;
-  left: -40px; /* align logo inside the container */
-  top: 50%;
-  transform: translateY(-50%);
-  max-height: 300px; /* requested desktop size */
-  height: auto;
-  width: auto;
-  margin: 0; /* reset any existing margin that could affect layout */
   display: block;
-  z-index: 10;
+  width: clamp(100px, 14vw, 180px);
+  max-width: 180px;
+  height: auto;
+  min-width: 100px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
 }
 
-/* Reserve space so any text sits nicely to the right of the absolute logo */
 .header .logo .sitename {
-  margin-left: 340px; /* slightly more than max logo width to provide spacing */
+  margin-left: 0;
 }
 
-/* Responsive scaling: tablet */
 @media (max-width: 992px) {
   .header .logo {
-    height: 84px; /* give slightly more room since logo reduces but screen shrinks */
-    padding-left: 18px;
+    max-width: 150px;
   }
 
   .header .logo img,
   .header .logo .site-logo {
-    max-height: 180px; /* tablet-friendly large logo */
-    left: 18px;
-  }
-
-  .header .logo .sitename {
-    margin-left: 200px;
+    width: clamp(90px, 22vw, 150px);
+    max-width: 150px;
+    min-width: 90px;
   }
 }
 
-/* Responsive scaling: mobile */
 @media (max-width: 576px) {
   .header .logo {
-    height: 60px;
-    padding-left: 12px;
+    max-width: 120px;
+    min-width: 80px;
   }
 
   .header .logo img,
   .header .logo .site-logo {
-    max-height: 180px; /* mobile-friendly size */
-    left: -20px;
-  }
-
-  .header .logo .sitename {
-    margin-left: 140px;
+    width: clamp(80px, 32vw, 120px);
+    max-width: 120px;
+    min-width: 80px;
   }
 }
 
@@ -395,7 +422,7 @@ h6 {
 /* Global Header on Scroll
 ------------------------------*/
 .scrolled .header {
-  --background-color: rgba(66, 128, 88, 0.85);
+  --background-color: rgba(94, 17, 35, 0.94);
 }
 
 /*--------------------------------------------------------------
@@ -809,17 +836,32 @@ h6 {
 }
 
 .footer .copyright {
-  padding: 25px 0;
-  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  padding: 25px 0 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .footer .copyright p {
   margin-bottom: 0;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.footer .copyright .sitename {
+  color: var(--brand-highlight);
+  font-weight: 700;
 }
 
 .footer .credits {
-  margin-top: 6px;
-  font-size: 13px;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.footer .credits a {
+  color: var(--brand-highlight);
+  text-decoration: none;
 }
 
 /*--------------------------------------------------------------
@@ -1044,33 +1086,150 @@ section,
 }
 
 /* Site-wide Portfolio / Card styles (applies improved UI across pages) */
-:root { --brand-green: #57b252; }
-.portfolio-item { position: relative; overflow: hidden; border-radius: 12px; transition: transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s ease; }
-.portfolio-item img { display: block; width: 100%; height: 220px; object-fit: cover; transition: transform .28s ease; }
-.portfolio-item:hover img { transform: scale(1.03); }
-.portfolio-item:hover { transform: translateY(-4px); box-shadow: 0 20px 36px rgba(8, 62, 20, .10); }
-.portfolio-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(8,34,20,0.28) 60%, rgba(8,34,20,0.62) 100%); color: #fff; }
-.portfolio-info h4 { margin: 0 0 6px; font-size: 1.05rem; font-weight:700; }
-.portfolio-info p { margin: 0; font-size: 0.9rem; opacity: .95; }
-  .portfolio-links { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
-  .portfolio-links a.icon-btn { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: #113; background: #fff; box-shadow: 0 6px 18px rgba(8, 62, 20, .06); transition: transform .12s ease, background .12s ease; }
-  .portfolio-links a.icon-btn:hover { transform: translateY(-2px); }
-  .portfolio-links .details-btn { margin-left: 0; }
-  .portfolio-links .quote-btn { margin-left: 6px; padding: 6px 10px; }
-  .portfolio-links a.details-icon { background: var(--brand-green); color: #fff; border: 0; }
-
-    /* Make details icon slightly smaller and tighter on narrow screens */
-    @media (max-width: 576px) {
-      .portfolio-links a.details-icon { width: 36px; height: 36px; }
-      .portfolio-links a.details-icon i { font-size: 0.95rem; }
-      .portfolio-links .quote-btn { padding: 6px 8px; font-size: 0.82rem; }
-    }
-.portfolio-links a.preview-link.icon-btn { background: rgba(255,255,255,0.09); color: #fff; border: 1px solid rgba(255,255,255,0.12); }
-.portfolio-links a.details-link.icon-btn { background: var(--brand-green); color: #fff; border: 0; }
-.portfolio-links a.details-btn { display:inline-block; padding:6px 10px; margin-left:6px; background:rgba(255,255,255,0.06); color:#fff; border-radius:999px; font-size:0.85rem; text-decoration:none; border:1px solid rgba(255,255,255,0.08); transition:background .12s ease, transform .12s ease; }
-.portfolio-links a.details-btn:hover { background: var(--brand-green); transform: translateY(-2px); }
+:root { --brand-green: var(--brand-primary); }
+.portfolio-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid rgba(168, 138, 74, 0.18);
+  background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(247,245,242,0.96) 100%);
+  box-shadow: 0 12px 28px rgba(94, 17, 35, 0.08);
+  transition: transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s ease, border-color .18s ease;
+}
+.portfolio-item .portfolio-media {
+  display: block;
+  text-decoration: none;
+}
+.portfolio-item img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  transition: transform .28s ease, filter .28s ease;
+  filter: saturate(1.05) contrast(1.03);
+  cursor: zoom-in;
+}
+.portfolio-item:hover img { transform: scale(1.04); filter: saturate(1.12) contrast(1.05); }
+.portfolio-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 42px rgba(94, 17, 35, .12);
+  border-color: rgba(168, 138, 74, 0.38);
+}
+.portfolio-item--coming-soon {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(248,245,241,0.98) 0%, rgba(241,236,228,0.98) 100%);
+}
+.portfolio-item--coming-soon .portfolio-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 1.5rem;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(135deg, rgba(94,17,35,0.95), rgba(168,138,74,0.85));
+  border-bottom: 1px solid rgba(168, 138, 74, 0.25);
+}
+.portfolio-item--coming-soon .portfolio-placeholder__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.08);
+  color: #f7f0d8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.portfolio-item--coming-soon .portfolio-info {
+  position: relative;
+  background: #fff;
+  color: var(--brand-primary);
+  padding: 18px 18px 16px;
+  border-radius: 0 0 18px 18px;
+}
+.portfolio-item--coming-soon .portfolio-info h4 { color: var(--brand-primary); }
+.portfolio-item--coming-soon .portfolio-info p { color: rgba(34, 29, 31, 0.78); }
+.portfolio-info {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  padding: 18px 18px 14px;
+  border-radius: 0 0 18px 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(247,244,241,0.98) 100%);
+  color: var(--brand-primary);
+  box-shadow: none;
+}
+.portfolio-info h4 { margin: 0 0 6px; font-size: 1.16rem; font-weight:700; color: var(--brand-primary); }
+.portfolio-info p { margin: 0; font-size: 0.88rem; line-height: 1.5; opacity: 1; color: rgba(49, 36, 39, 0.72); }
 .portfolio-item[data-aos] { opacity: 0; transform: translateY(10px); }
-@media (max-width: 767px) { .portfolio-item img { height: 160px; } }
+
+.glightbox-container {
+  background: rgba(18, 10, 12, 0.8);
+  backdrop-filter: blur(4px);
+}
+.glightbox-container .goverlay {
+  background: rgba(19, 12, 14, 0.74);
+}
+.glightbox-container .ginner-container {
+  max-width: min(94vw, 980px);
+  max-height: min(84vh, 760px);
+  margin: auto;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(20, 9, 14, 0.38);
+  border: 1px solid rgba(238, 218, 150, 0.25);
+  background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(244,240,233,0.98) 100%);
+}
+.glightbox-container .gslide-image img {
+  border-radius: 18px;
+  box-shadow: none;
+  background: #fff;
+}
+.glightbox-container .gslide-description {
+  background: linear-gradient(180deg, rgba(94,17,35,0.95), rgba(52,13,22,0.96));
+  color: #fff;
+  border-top: 1px solid rgba(238, 218, 150, 0.22);
+}
+.glightbox-container .gslide-title {
+  color: #f4e7b6;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.glightbox-container .gslide-desc {
+  color: rgba(255,255,255,0.85);
+}
+.glightbox-container .gclose,
+.glightbox-container .gprev,
+.glightbox-container .gnext {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(238, 218, 150, 0.35);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(4px);
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.glightbox-container .gclose:hover,
+.glightbox-container .gprev:hover,
+.glightbox-container .gnext:hover {
+  background: rgba(94, 17, 35, 0.92);
+  border-color: rgba(238, 218, 150, 0.72);
+  transform: translateY(-1px);
+}
+.glightbox-container .gbtn svg {
+  width: 18px;
+  height: 18px;
+}
+.glightbox-container .gbtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+@media (max-width: 767px) { .portfolio-item img { height: 220px; } .glightbox-container .ginner-container { max-width: 96vw; max-height: 80vh; } }
 
 
 .hero .container {
@@ -1092,20 +1251,21 @@ section,
 }
 
 .hero .btn-get-started {
-  background: var(--accent-color);
+  background: var(--brand-primary);
   color: var(--contrast-color);
-  font-weight: 400;
+  font-weight: 600;
   font-size: 14px;
   letter-spacing: 1px;
   display: inline-block;
-  padding: 10px 30px;
-  border-radius: 4px;
+  padding: 12px 30px;
+  border-radius: 999px;
   transition: 0.3s;
   text-transform: uppercase;
+  box-shadow: 0 12px 22px rgba(94, 17, 35, 0.2);
 }
 
 .hero .btn-get-started:hover {
-  background: color-mix(in srgb, var(--accent-color), transparent 20%);
+  background: var(--brand-primary-dark);
 }
 
 .hero .btn-watch-video {
@@ -1292,10 +1452,10 @@ section,
 
 /* Section title */
 .services-title {
-  color: #428058;
+  color: var(--brand-primary);
 }
 .services-subtitle {
-  color: #57b252;
+  color: var(--brand-secondary);
 }
 
 /* Service Card */
@@ -1345,14 +1505,14 @@ section,
 }
 
 /* Brand Colors */
-.color-primary { color: #57b252; }
-.color-secondary { color: #428058; }
-.color-primary-bg { background: #57b252; }
-.color-secondary-bg { background: #428058; }
+.color-primary { color: var(--brand-primary); }
+.color-secondary { color: var(--brand-secondary); }
+.color-primary-bg { background: var(--brand-primary); }
+.color-secondary-bg { background: var(--brand-secondary); }
 
 /* Service Content */
 .service-content { padding: 20px; }
-.service-content h4 { margin-bottom: 10px; color: #428058; }
+.service-content h4 { margin-bottom: 10px; color: var(--brand-primary); }
 .service-content p { font-size: 0.95rem; color: #333; }
 
 /*--------------------------------------------------------------
@@ -1701,58 +1861,49 @@ section,
   transition: 0.3s;
 }
 
-.portfolio .portfolio-content .portfolio-info {
-  opacity: 0;
-  position: absolute;
-  inset: 0;
+.portfolio .portfolio-content .portfolio-info,
+.portfolio-item .portfolio-info {
+  opacity: 1;
+  position: relative;
+  inset: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  top: auto;
   z-index: 3;
-  transition: all ease-in-out 0.3s;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 15px;
+  transition: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(247,244,241,0.98) 100%);
+  padding: 18px 18px 16px;
+  border-radius: 0 0 18px 18px;
+  box-shadow: none;
 }
 
-.portfolio .portfolio-content .portfolio-info h4 {
-  font-size: 14px;
-  padding: 5px 10px;
-  font-weight: 400;
-  color: #ffffff;
-  display: inline-block;
-  background-color: var(--accent-color);
+.portfolio .portfolio-content .portfolio-info h4,
+.portfolio-item .portfolio-info h4 {
+  font-size: 1.16rem;
+  padding: 0;
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--brand-primary);
+  display: block;
+  background: transparent;
 }
 
-.portfolio .portfolio-content .portfolio-info p {
-  position: absolute;
-  bottom: 10px;
-  text-align: center;
-  display: inline-block;
-  left: 0;
-  right: 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.8);
+.portfolio .portfolio-content .portfolio-info p,
+.portfolio-item .portfolio-info p {
+  position: static;
+  bottom: auto;
+  text-align: left;
+  display: block;
+  left: auto;
+  right: auto;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: rgba(49, 36, 39, 0.72);
+  margin: 0;
 }
 
-.portfolio .portfolio-content .portfolio-info .preview-link,
-.portfolio .portfolio-content .portfolio-info .details-link {
-  position: absolute;
-  left: calc(50% - 40px);
-  font-size: 26px;
-  top: calc(50% - 14px);
-  color: #fff;
-  transition: 0.3s;
-  line-height: 1.2;
-}
-
-.portfolio .portfolio-content .portfolio-info .preview-link:hover,
-.portfolio .portfolio-content .portfolio-info .details-link:hover {
-  color: var(--accent-color);
-}
-
-.portfolio .portfolio-content .portfolio-info .details-link {
-  left: 50%;
-  font-size: 34px;
-  line-height: 0;
-}
 
 .portfolio .portfolio-content:hover .portfolio-info {
   opacity: 1;
@@ -2068,7 +2219,7 @@ section,
   font-size: 1.05rem;        /* slightly bigger than paragraph */
   font-weight: 500;
   font-style: italic;
-  color: #57b252;            /* brand accent color */
+  color: var(--brand-primary); /* brand accent color */
   line-height: 1.7;
   margin: 1.5rem auto 0 auto;
   max-width: 700px;

@@ -1,10 +1,3 @@
-/**
-* Template Name: Dewi
-* Template URL: https://bootstrapmade.com/dewi-free-multi-purpose-html-template/
-* Updated: Aug 07 2024 with Bootstrap v5.3.3
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
 
 (function() {
   "use strict";
@@ -99,6 +92,15 @@
   document.addEventListener('scroll', toggleScrollTop);
 
   /**
+   * Set dynamic footer year
+   */
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.copyright-year').forEach((yearEl) => {
+      yearEl.textContent = new Date().getFullYear();
+    });
+  });
+
+  /**
    * Animation on scroll function and init
    */
   function aosInit() {
@@ -115,7 +117,14 @@
    * Initiate glightbox
    */
   const glightbox = GLightbox({
-    selector: '.glightbox'
+    selector: '.glightbox',
+    width: '900px',
+    height: '560px',
+    closeOnOutsideClick: true,
+    openEffect: 'zoom',
+    closeEffect: 'fade',
+    zoomable: true,
+    draggable: true
   });
 
   /**

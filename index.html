@@ -37,7 +37,7 @@
   "@type": "Organization",
   "name": "Ampire Industries",
   "url": "https://www.ampireindustries.in", 
-  "logo": "https://www.ampireindustries.in/assets/img/logo.png",
+  "logo": "https://www.ampireindustries.in/assets/img/Ampire Logo PNG.png",
   "foundingDate": "2015",
   "description": "Ampire Industries is a trusted manufacturer of high-quality electrical, industrial, and communication wires. We deliver reliable wire solutions with a commitment to safety, performance, and innovation.",
   "address": {
@@ -88,31 +88,83 @@
   <link href="assets/css/main.css" rel="stylesheet">
   <style>
     /* Portfolio card enhancements */
-    :root{ --brand-green:#57b252; --overlay-grad: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(8,34,20,0.28) 60%, rgba(8,34,20,0.62) 100%); }
-    .portfolio-item { position: relative; overflow: hidden; border-radius: 12px; transition: transform .28s cubic-bezier(.2,.9,.3,1), box-shadow .28s ease; }
-    .portfolio-item img { display: block; width: 100%; height: 220px; object-fit: cover; transition: transform .45s ease; }
-    .portfolio-item:hover img { transform: scale(1.04); }
-    .portfolio-item:hover { transform: translateY(-6px); box-shadow: 0 28px 48px rgba(8, 62, 20, .12); }
-    .portfolio-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px; background: var(--overlay-grad); color: #fff; }
-    .portfolio-info h4 { margin: 0 0 6px; font-size: 1.05rem; font-weight:700; }
-    .portfolio-info p { margin: 0; font-size: 0.9rem; opacity: .95; }
-    .portfolio-links { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
-    .portfolio-links a.icon-btn { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: #113; background: #fff; box-shadow: 0 6px 18px rgba(8, 62, 20, .06); transition: transform .15s ease, background .15s ease; }
-    .portfolio-links a.icon-btn:hover { transform: translateY(-3px); }
-    .portfolio-links a.preview-link.icon-btn { background: rgba(255,255,255,0.09); color: #fff; border: 1px solid rgba(255,255,255,0.12); }
-    .portfolio-links a.details-link.icon-btn { background: var(--brand-green); color: #fff; border: 0; }
-    .portfolio-links a.details-btn { display:inline-block; padding:6px 10px; margin-left:6px; background:rgba(255,255,255,0.06); color:#fff; border-radius:999px; font-size:0.85rem; text-decoration:none; border:1px solid rgba(255,255,255,0.08); transition:background .15s ease, transform .15s ease; }
-    .portfolio-links a.details-btn:hover { background: var(--brand-green); transform: translateY(-3px); }
-    /* subtle entrance helper when AOS is used */
+    :root{ --brand-green:#5E1123; --brand-gold:#A88A4A; }
+    .portfolio-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(168, 138, 74, 0.18);
+      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(247,245,242,0.96) 100%);
+      box-shadow: 0 12px 28px rgba(94, 17, 35, 0.08);
+      transition: transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s ease, border-color .18s ease;
+    }
+    .portfolio-item .portfolio-media { display: block; text-decoration: none; }
+    .portfolio-item img {
+      display: block;
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform .28s ease, filter .28s ease;
+      filter: saturate(1.05) contrast(1.03);
+      cursor: zoom-in;
+    }
+    .portfolio-item:hover img { transform: scale(1.04); filter: saturate(1.12) contrast(1.05); }
+    .portfolio-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 42px rgba(94, 17, 35, .12);
+      border-color: rgba(168, 138, 74, 0.38);
+    }
+    .portfolio-item--coming-soon {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(248,245,241,0.98) 0%, rgba(241,236,228,0.98) 100%);
+    }
+    .portfolio-item--coming-soon .portfolio-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      padding: 1.5rem;
+      border-radius: 18px 18px 0 0;
+      background: linear-gradient(135deg, rgba(94,17,35,0.95), rgba(168,138,74,0.85));
+      border-bottom: 1px solid rgba(168, 138, 74, 0.25);
+    }
+    .portfolio-item--coming-soon .portfolio-placeholder__badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.08);
+      color: #f7f0d8;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .portfolio-info {
+      position: relative;
+      left: auto;
+      right: auto;
+      bottom: auto;
+      padding: 18px 18px 14px;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(247,244,241,0.98) 100%);
+      color: var(--brand-primary);
+      box-shadow: none;
+    }
+    .portfolio-info h4 { margin: 0 0 6px; font-size: 1.16rem; font-weight:700; color: var(--brand-primary); }
+    .portfolio-info p { margin: 0; font-size: 0.88rem; line-height: 1.5; opacity: 1; color: rgba(49, 36, 39, 0.72); }
     .portfolio-item[data-aos] { opacity: 0; transform: translateY(10px); }
-    @media (max-width: 767px) { .portfolio-item img { height: 160px; } }
+    @media (max-width: 767px) { .portfolio-item img { height: 200px; } .portfolio-item--coming-soon .portfolio-placeholder { min-height: 200px; } }
 
     .hero {
       position: relative;
       overflow: hidden;
       background:
-        linear-gradient(115deg, rgba(5, 20, 12, 0.90) 0%, rgba(18, 45, 27, 0.82) 42%, rgba(35, 94, 49, 0.68) 100%),
-        linear-gradient(135deg, #071b12 0%, #0f2d1d 30%, #1c5d38 58%, #779d6a 100%);
+        linear-gradient(115deg, rgba(13, 5, 8, 0.92) 0%, rgba(94, 17, 35, 0.86) 42%, rgba(168, 138, 74, 0.36) 100%),
+        linear-gradient(135deg, #150911 0%, #5E1123 30%, #7D1834 58%, #A88A4A 100%);
       box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
     }
 
@@ -122,7 +174,7 @@
       inset: 0;
       background:
         radial-gradient(circle at 18% 28%, rgba(255,255,255,0.16), transparent 20%),
-        radial-gradient(circle at 80% 18%, rgba(144, 211, 153, 0.20), transparent 24%),
+        radial-gradient(circle at 80% 18%, rgba(238, 218, 150, 0.20), transparent 24%),
         linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.18));
       pointer-events: none;
     }
@@ -166,10 +218,10 @@
       border-radius: 1.25rem;
       overflow: hidden;
       background:
-        linear-gradient(135deg, rgba(6, 62, 31, 0.84), rgba(25, 92, 49, 0.6)),
+        linear-gradient(135deg, rgba(94, 17, 35, 0.88), rgba(168, 138, 74, 0.46)),
         linear-gradient(120deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
-      border: 1px solid rgba(255,255,255,0.15);
-      box-shadow: 0 18px 42px rgba(12, 62, 28, 0.12);
+      border: 1px solid rgba(238, 218, 150, 0.35);
+      box-shadow: 0 18px 42px rgba(94, 17, 35, 0.12);
     }
 
     .about-placeholder--large {
@@ -191,6 +243,7 @@
       width: 100%;
       padding: 1.35rem 1.25rem;
       color: #fff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
     }
 
     .about-placeholder__label {
@@ -213,12 +266,14 @@
       font-size: clamp(1.5rem, 2vw, 2.2rem);
       line-height: 1.2;
       font-weight: 700;
+      color: #ffffff;
     }
 
     .about-placeholder__meta {
       margin: 0;
       font-size: 0.92rem;
-      opacity: 0.92;
+      opacity: 1;
+      color: rgba(255, 255, 255, 0.94);
     }
 
     .about-video-placeholder {
@@ -228,10 +283,10 @@
       justify-content: center;
       min-height: 220px;
       border-radius: 1.15rem;
-      border: 1px solid rgba(87, 178, 82, 0.22);
-      background: linear-gradient(135deg, rgba(15, 59, 28, 0.94), rgba(72, 134, 69, 0.85));
+      border: 1px solid rgba(168, 138, 74, 0.28);
+      background: linear-gradient(135deg, rgba(35, 12, 19, 0.96), rgba(94, 17, 35, 0.88));
       overflow: hidden;
-      box-shadow: 0 14px 30px rgba(12, 62, 28, 0.10);
+      box-shadow: 0 14px 30px rgba(94, 17, 35, 0.10);
     }
 
     .about-video-placeholder::before {
@@ -249,6 +304,7 @@
       text-align: center;
       color: #fff;
       padding: 1.25rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
     }
 
     .about-video-placeholder__icon {
@@ -268,12 +324,14 @@
       margin: 0 0 0.4rem;
       font-size: 1.15rem;
       font-weight: 700;
+      color: #ffffff;
     }
 
     .about-video-placeholder__content p {
       margin: 0;
       font-size: 0.9rem;
-      opacity: 0.86;
+      opacity: 1;
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .about-video-placeholder__link {
@@ -316,13 +374,6 @@
     }
   </style>
 
-  <!-- =======================================================
-  * Template Name: Dewi
-  * Template URL: https://bootstrapmade.com/dewi-free-multi-purpose-html-template/
-  * Updated: Aug 07 2024 with Bootstrap v5.3.3
-  * Author: BootstrapMade.com
-  * License: https://bootstrapmade.com/license/
-  ======================================================== -->
 </head>
 
 <body class="index-page">
@@ -331,9 +382,7 @@
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
       <a href="index.html" class="logo d-flex align-items-center me-auto">
-        <!-- Uncomment the line below if you also wish to use an image logo -->
-        <img src="assets/img/logo.png" alt="Ampire Industries logo" class="site-logo">
-        <!-- <h1 class="sitename">Ampire Industries</h1> -->
+        <img src="assets/img/Ampire Logo PNG.png" alt="Ampire Industries logo" class="site-logo">
       </a>
 
       <nav id="navmenu" class="navmenu">
@@ -622,7 +671,7 @@
                 </ul>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="assets/img/feature-precision.jpg" alt="Precision Engineering" class="img-fluid">
+                <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80" alt="Precision engineering in wire manufacturing" class="img-fluid">
               </div>
             </div>
           </div>
@@ -643,7 +692,7 @@
                 </ul>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="assets/img/feature-infrastructure.jpg" alt="Modern Infrastructure" class="img-fluid">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80" alt="Modern manufacturing infrastructure" class="img-fluid">
               </div>
             </div>
           </div>
@@ -663,7 +712,7 @@
                 </ul>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="assets/img/feature-quality.jpg" alt="Quality Assurance" class="img-fluid">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80" alt="Quality assurance testing in industrial lab" class="img-fluid">
               </div>
             </div>
           </div>
@@ -683,7 +732,7 @@
                 </ul>
               </div>
               <div class="col-lg-6 order-1 order-lg-2 text-center">
-                <img src="assets/img/feature-customer.jpg" alt="Customer-Focused Solutions" class="img-fluid">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Customer-focused industrial collaboration" class="img-fluid">
               </div>
             </div>
           </div>
@@ -825,60 +874,48 @@
 
           <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
             <div class="portfolio-item h-100">
-              <img src="assets/img/products/1.jpg" class="img-fluid" alt="Bare Copper Wire">
+              <a href="assets/img/products/Bare.png" class="glightbox portfolio-media" data-gallery="portfolio-gallery" aria-label="Preview Bare Copper Wire">
+                <img src="assets/img/products/Bare.png" class="img-fluid" alt="Bare Copper Wire">
+              </a>
               <div class="portfolio-info">
-                <h4><a href="product-detail.html?id=1" class="text-white">Bare Copper Wire</a></h4>
+                <h4>Bare Copper Wire</h4>
                 <p>Premium bare copper wire for efficient electrical conduction and transformer use.</p>
-                <div class="portfolio-links">
-                  <a href="assets/img/products/1.jpg" title="Preview Bare Copper Wire" data-gallery="portfolio-gallery" class="glightbox preview-link icon-btn" aria-label="Preview Bare Copper Wire" data-bs-toggle="tooltip"><i class="bi bi-zoom-in"></i></a>
-                  <!-- <a href="product-detail.html?id=1" class="icon-btn details-icon" title="View Bare Copper Wire details" data-bs-toggle="tooltip" aria-label="View Bare Copper Wire details"><i class="bi bi-info-circle"></i></a> -->
-                  <!-- <button type="button" class="btn btn-sm btn-outline-light ms-2 quote-btn" data-bs-toggle="modal" data-bs-target="#contactModal" data-product-id="1" data-product-name="Bare Copper Wire">Quote</button> -->
-                </div>
               </div>
             </div>
           </div>
 
           <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
             <div class="portfolio-item h-100">
-              <img src="assets/img/products/5.jpg" class="img-fluid" alt="DFGC Wire">
+              <a href="assets/img/products/DFGC.png" class="glightbox portfolio-media" data-gallery="portfolio-gallery" aria-label="Preview DFGC Wire">
+                <img src="assets/img/products/DFGC.png" class="img-fluid" alt="DFGC Wire">
+              </a>
               <div class="portfolio-info">
-                <h4><a href="product-detail.html?id=2" class="text-white">DFGC Wire</a></h4>
+                <h4>DFGC Wire</h4>
                 <p>Durable and flexible DFGC cable for demanding industrial and electrical systems.</p>
-                <div class="portfolio-links">
-                  <a href="assets/img/products/5.jpg" title="Preview DFGC Wire" data-gallery="portfolio-gallery" class="glightbox preview-link icon-btn" aria-label="Preview DFGC Wire" data-bs-toggle="tooltip"><i class="bi bi-zoom-in"></i></a>
-                  <!-- <a href="product-detail.html?id=2" class="icon-btn details-icon" title="View DFGC Wire details" data-bs-toggle="tooltip" aria-label="View DFGC Wire details"><i class="bi bi-info-circle"></i></a> -->
-                  <!-- <button type="button" class="btn btn-sm btn-outline-light ms-2 quote-btn" data-bs-toggle="modal" data-bs-target="#contactModal" data-product-id="2" data-product-name="DFGC Wire">Quote</button> -->
-                </div>
               </div>
             </div>
           </div>
 
           <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
             <div class="portfolio-item h-100">
-              <img src="assets/img/products/8.jpg" class="img-fluid" alt="Enamelled Wire">
+              <a href="assets/img/products/Enamelled.png" class="glightbox portfolio-media" data-gallery="portfolio-gallery" aria-label="Preview Enamelled Wire">
+                <img src="assets/img/products/Enamelled.png" class="img-fluid" alt="Enamelled Wire">
+              </a>
               <div class="portfolio-info">
-                <h4><a href="product-detail.html?id=3" class="text-white">Enamelled Wire</a></h4>
+                <h4>Enamelled Wire</h4>
                 <p>High-insulation enamelled wire offering stability, strength, and long service life.</p>
-                <div class="portfolio-links">
-                  <a href="assets/img/products/8.jpg" title="Preview Enamelled Wire" data-gallery="portfolio-gallery" class="glightbox preview-link icon-btn" aria-label="Preview Enamelled Wire" data-bs-toggle="tooltip"><i class="bi bi-zoom-in"></i></a>
-                  <!-- <a href="product-detail.html?id=3" class="icon-btn details-icon" title="View Enamelled Wire details" data-bs-toggle="tooltip" aria-label="View Enamelled Wire details"><i class="bi bi-info-circle"></i></a> -->
-                  <!-- <button type="button" class="btn btn-sm btn-outline-light ms-2 quote-btn" data-bs-toggle="modal" data-bs-target="#contactModal" data-product-id="3" data-product-name="Enamelled Wire">Quote</button> -->
-                </div>
               </div>
             </div>
           </div>
 
           <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
-            <div class="portfolio-item h-100">
-              <img src="assets/img/products/10.jpg" class="img-fluid" alt="Paper Covered Wire">
+            <div class="portfolio-item portfolio-item--coming-soon h-100">
+              <div class="portfolio-placeholder" aria-hidden="true">
+                <span class="portfolio-placeholder__badge">Coming Soon</span>
+              </div>
               <div class="portfolio-info">
-                <h4><a href="product-detail.html?id=4" class="text-white">Paper Covered Wire</a></h4>
-                <p>Safe and insulated paper covered wire built for thermal resistance and quality.</p>
-                <div class="portfolio-links">
-                  <a href="assets/img/products/10.jpg" title="Preview Paper Covered Wire" data-gallery="portfolio-gallery" class="glightbox preview-link icon-btn" aria-label="Preview Paper Covered Wire" data-bs-toggle="tooltip"><i class="bi bi-zoom-in"></i></a>
-                  <!-- <a href="product-detail.html?id=4" class="icon-btn details-icon" title="View Paper Covered Wire details" data-bs-toggle="tooltip" aria-label="View Paper Covered Wire details"><i class="bi bi-info-circle"></i></a> -->
-                  <!-- <button type="button" class="btn btn-sm btn-outline-light ms-2 quote-btn" data-bs-toggle="modal" data-bs-target="#contactModal" data-product-id="4" data-product-name="Paper Covered Wire">Quote</button> -->
-                </div>
+                <h4>Paper Covered Wire</h4>
+                <p>Product details and specifications will be published soon. This listing is reserved for the next launch.</p>
               </div>
             </div>
           </div>
@@ -960,9 +997,9 @@
           </div>
 
           <div class="col-lg-6">
-            <form action="https://api.web3forms.com/submit" method="post" class="php-email-form" data-aos="fade-up"
+            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up"
               data-aos-delay="500">
-              <input type="hidden" name="access_key" value="863d4195-868f-4df5-be87-1ca104c622a6">
+              <input type="hidden" name="subject" value="Website enquiry from Ampire Industries">
               <div class="row gy-4">
 
                 <div class="col-md-6">
@@ -1044,14 +1081,9 @@
     </div>
 
     <div class="container copyright text-center mt-4">
-      <p>© <span>Copyright</span> <strong class="px-1 sitename">Dewi</strong> <span>All Rights Reserved</span></p>
+      <p>© <span class="copyright-year">2025</span> <strong class="px-1 sitename">Ampire Industries</strong> | All Rights Reserved.</p>
       <div class="credits">
-        <!-- All the links in the footer should remain intact. -->
-        <!-- You can delete the links only if you've purchased the pro version. -->
-        <!-- Licensing information: https://bootstrapmade.com/license/ -->
-        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
-        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distributed by <a
-          href=“https://themewagon.com>ThemeWagon
+        Electrical & Industrial Wire Solutions • Trusted Quality • Made for Performance
       </div>
     </div>
 
