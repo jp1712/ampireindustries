@@ -39,7 +39,7 @@ Ampire Industries specializes in **wire products and solutions**, offering high-
 * Isotope.js filtering for portfolio
 * GLightbox for portfolio image preview
 * Animated scroll effects using AOS
-* Contact form with PHP backend validation
+* Product quote request modal with product-specific prefill
 * Smooth hover effects and brand-color scheme
 
 ---
@@ -47,35 +47,67 @@ Ampire Industries specializes in **wire products and solutions**, offering high-
 ## Technologies Used
 
 * **HTML5**
-* **CSS3** (with brand colors and Poppins font)
+* **CSS3** (brand colors, Inter, and Raleway)
 * **JavaScript**
 * **Bootstrap 5**
 * **Swiper.js** (Testimonials carousel)
 * **Isotope.js** (Portfolio filtering)
 * **GLightbox** (Image lightbox)
 * **AOS.js** (Scroll animations)
-* **PHP** (Contact form backend)
+* **Playwright Test** (Chromium responsive and interaction checks)
 
 ---
 
-## Installation
+## Local Development
 
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/ampire-industries-website.git
+git clone https://github.com/jp1712/ampireindustries.git
 ```
 
-2. Open `index.html` in a browser to view the website locally.
+2. Serve the project root with a local static web server and open `index.html`. For example:
 
-3. Ensure your web server supports PHP for contact form functionality (optional).
+```bash
+python3 -m http.server 4173
+```
+
+The reusable responsive audit configures this server automatically.
+
+## Responsive Browser Tests
+
+The project uses Playwright Test with Chromium and JavaScript. Install the project dependencies and browser once:
+
+```bash
+npm install
+npx playwright install chromium
+```
+
+Run the complete responsive audit:
+
+```bash
+npm run test:responsive
+```
+
+The suite checks the homepage, product detail, service details, and starter page at 13 desktop, laptop, tablet, and mobile viewport sizes. It records full-page screenshots under `tests/screenshots/final/` and verifies horizontal overflow, page headings, logo/header sizing, image loading, browser errors, navigation, and product quote behavior.
+
+To capture a baseline set or explicitly rerun the final set:
+
+```bash
+npm run test:baseline
+npm run test:responsive:final
+```
+
+Screenshots are generated locally and excluded from version control.
+
+The quote modal and product prefill are tested, but the form's `forms/contact.php` endpoint is not present in this static project; form submission is not verified.
 
 ---
 
 ## Folder Structure
 
 ```
-ampire-industries-website/
+ampireindustries/
 │
 ├── assets/
 │   ├── css/
@@ -84,9 +116,13 @@ ampire-industries-website/
 │   └── vendor/
 │
 ├── index.html
-├── portfolio-details.html
-├── forms/
-│   └── contact.php
+├── product-detail.html
+├── service-details.html
+├── starter-page.html
+├── playwright.config.js
+├── package.json
+├── tests/
+│   └── responsive.spec.js
 └── README.md
 ```
 
@@ -98,7 +134,7 @@ ampire-industries-website/
 * Explore **Portfolio** projects with filtering and image lightbox.
 * Check **Team** members and contact them via social links.
 * Read **Testimonials** with carousel functionality.
-* Use **Contact** form to send inquiries directly to the company email.
+* Use the quote-request interface to specify products and delivery requirements.
 
 ---
 
@@ -107,14 +143,8 @@ ampire-industries-website/
 * Update brand colors in `assets/css/main.css`:
 
 ```css
---primary-color: #57b252;
---secondary-color: #428058;
-```
-
-* Change font by editing the Google Fonts link in `index.html`:
-
-```html
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+--brand-primary: #5E1123;
+--brand-secondary: #A88A4A;
 ```
 
 * Add new portfolio items by following existing HTML structure in the `Portfolio` section.

@@ -76,11 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   const heroSection = document.querySelector('.product-hero');
-  if (heroSection && Array.isArray(product.images) && product.images[0]) {
-    heroSection.style.backgroundImage = `linear-gradient(180deg, rgba(9, 45, 19, 0.88), rgba(25, 86, 41, 0.82)), url('${product.images[0]}')`;
-    heroSection.style.backgroundSize = 'cover';
-    heroSection.style.backgroundPosition = 'center';
-  }
+  if (heroSection) heroSection.style.backgroundImage = '';
 
   const galleryCaption = document.getElementById('product-gallery-caption');
   if (galleryCaption) {
@@ -139,9 +135,9 @@ document.addEventListener("DOMContentLoaded", function () {
       mainWrapper.appendChild(mSlide);
     });
   } else {
-    // If no wrappers or images, show a single placeholder slide (keeps layout safe)
-    if (mainWrapper && mainWrapper.children.length === 0) {
-      mainWrapper.innerHTML = `<div class="swiper-slide"><img src="assets/img/products/placeholder.jpg" alt="No image"></div>`;
+    if (thumbsWrapper) thumbsWrapper.innerHTML = "";
+    if (mainWrapper) {
+      mainWrapper.innerHTML = `<div class="swiper-slide"><div class="product-gallery-placeholder"><i class="bi bi-image" aria-hidden="true"></i><span>Product imagery coming soon</span></div></div>`;
     }
   }
 

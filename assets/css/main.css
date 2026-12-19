@@ -314,8 +314,8 @@ h6 {
   --heading-color: #ffffff;
   color: var(--default-color);
   background-color: var(--background-color);
-  padding: 10px 0;
-  min-height: 70px;
+  padding: 8px 0;
+  min-height: 84px;
   transition: all 0.5s;
   z-index: 997;
 }
@@ -325,20 +325,24 @@ h6 {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
-  flex-shrink: 0;
-  min-width: 110px;
-  max-width: 180px;
-  overflow: visible;
+  flex: 0 0 auto;
+  width: clamp(128px, 10vw, 170px);
+  height: 68px;
+  min-width: 128px;
+  max-width: 170px;
+  overflow: hidden;
 }
 
 .header .logo img,
 .header .logo .site-logo {
   display: block;
-  width: clamp(100px, 14vw, 180px);
-  max-width: 180px;
-  height: auto;
-  min-width: 100px;
-  object-fit: contain;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.12);
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
 }
 
@@ -346,30 +350,18 @@ h6 {
   margin-left: 0;
 }
 
-@media (max-width: 992px) {
-  .header .logo {
-    max-width: 150px;
-  }
-
-  .header .logo img,
-  .header .logo .site-logo {
-    width: clamp(90px, 22vw, 150px);
-    max-width: 150px;
-    min-width: 90px;
-  }
-}
-
 @media (max-width: 576px) {
   .header .logo {
-    max-width: 120px;
-    min-width: 80px;
+    width: 128px;
+    height: 62px;
+    min-width: 128px;
+    max-width: 128px;
   }
 
-  .header .logo img,
-  .header .logo .site-logo {
-    width: clamp(80px, 32vw, 120px);
-    max-width: 120px;
-    min-width: 80px;
+  .header .cta-btn {
+    font-size: 11px;
+    padding: 5px 9px;
+    margin-right: 10px;
   }
 }
 
@@ -570,6 +562,9 @@ h6 {
     margin-right: 10px;
     cursor: pointer;
     transition: color 0.3s;
+    border: 0;
+    padding: 0;
+    background: transparent;
   }
 
   .navmenu {
@@ -947,10 +942,11 @@ h6 {
 .page-title {
   color: var(--default-color);
   background-color: var(--background-color);
+  background-image: linear-gradient(130deg, var(--brand-primary-dark), var(--brand-primary) 58%, #76572b);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  padding: 160px 0 80px 0;
+  padding: 140px 0 64px;
   text-align: center;
   position: relative;
 }
@@ -963,9 +959,15 @@ h6 {
 }
 
 .page-title h1 {
-  font-size: 42px;
+  font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 700;
   margin-bottom: 10px;
+}
+
+@media (max-width: 767px) {
+  .page-title {
+    padding: 112px 0 48px;
+  }
 }
 
 .page-title .breadcrumbs ol {
@@ -1239,15 +1241,19 @@ section,
 
 .hero h2 {
   margin: 0;
-  font-size: 48px;
+  font-size: clamp(2rem, 4vw, 4.5rem);
+  line-height: 1.08;
   font-weight: 700;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .hero p {
   color: color-mix(in srgb, var(--default-color), transparent 20%);
   margin: 10px 0 0 0;
-  font-size: 24px;
+  max-width: 52rem;
+  font-size: clamp(1rem, 1.35vw, 1.5rem);
+  line-height: 1.55;
 }
 
 .hero .btn-get-started {
@@ -1294,11 +1300,11 @@ section,
 
 @media (max-width: 768px) {
   .hero h2 {
-    font-size: 32px;
+    font-size: clamp(1.75rem, 8vw, 2rem);
   }
 
   .hero p {
-    font-size: 18px;
+    font-size: clamp(1rem, 4vw, 1.125rem);
   }
 }
 
@@ -1447,7 +1453,7 @@ section,
 }
 
 #services {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--default-font);
 }
 
 /* Section title */
@@ -2164,6 +2170,11 @@ section,
 }
 
 .service-details .services-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 16px;
   margin-bottom: 20px;
 }
 

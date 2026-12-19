@@ -30,9 +30,11 @@
   const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
 
   function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
+    const isOpen = document.querySelector('body').classList.toggle('mobile-nav-active');
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
+    mobileNavToggleBtn.setAttribute('aria-expanded', String(isOpen));
+    mobileNavToggleBtn.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
   }
   mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
 
@@ -197,18 +199,19 @@
           const prodSelect = document.getElementById('contact-product-select');
           const conductor = document.getElementById('contact-conductor');
           const voltage = document.getElementById('contact-voltage');
+          const activeProductId = pid || (idEl && idEl.value) || '';
 
-          // Prefill hidden fields
-          if (idEl) idEl.value = pid || '';
-          if (nameEl) nameEl.value = pname || '';
+          // Only overwrite product fields when the trigger explicitly supplies them.
+          if (pid && idEl) idEl.value = pid;
+          if (pname && nameEl) nameEl.value = pname;
 
           // If product id present, select it in dropdown
           if (pid && prodSelect) {
             prodSelect.value = pid;
           }
 
-          // If pid matched a product, prefill conductor/voltage selects
-          const prod = productsList.find(x => String(x.id) === String(pid)) || null;
+          // If pid matched a product, prefill conductor/voltage selects.
+          const prod = productsList.find(x => String(x.id) === String(activeProductId)) || null;
           const conductorOptions = (prod && prod.material) ? [prod.material] : Array.from(new Set(productsList.map(p => p.material).filter(Boolean)));
           const voltageOptions = (prod && prod.voltage) ? [prod.voltage] : Array.from(new Set(productsList.map(p => p.voltage).filter(Boolean)));
 
@@ -224,8 +227,8 @@
           }
 
           // If the user opened modal from product-detail page (no trigger), try to use hidden fields already set
-          if (!pid && prodSelect && idEl && idEl.value) {
-            prodSelect.value = idEl.value;
+          if (!pid && prodSelect && activeProductId) {
+            prodSelect.value = activeProductId;
           }
 
         } catch (e) { /* ignore */ }

@@ -9,8 +9,7 @@ window.products = [
     voltage: "600/1100V",
     availability: "Ready stock and custom lengths",
     images: [
-      "assets/img/products/1.jpg",
-      "assets/img/products/2.jpg"
+      "assets/img/products/Bare.png"
     ],
     features: [
       "High conductivity copper and aluminium options",
@@ -52,8 +51,7 @@ window.products = [
     voltage: "Up to 200°C",
     availability: "Made to order, fast lead times",
     images: [
-      "assets/img/products/5.jpg",
-      "assets/img/products/6.jpg"
+      "assets/img/products/DFGC.png"
     ],
     features: [
       "Glass fibre insulation for thermal stability",
@@ -84,8 +82,7 @@ window.products = [
     voltage: "600/1100V",
     availability: "Ready for dispatch",
     images: [
-      "assets/img/products/8.jpg",
-      "assets/img/products/9.jpg"
+      "assets/img/products/Enamelled.png"
     ],
     features: [
       "Class-based enamel insulation",
@@ -117,10 +114,7 @@ window.products = [
     material: "Copper / Aluminium",
     voltage: "105°C",
     availability: "Custom-built on demand",
-    images: [
-      "assets/img/products/10.jpg",
-      "assets/img/products/11.jpg"
-    ],
+    images: [],
     features: [
       "Kraft paper insulation for thermal protection",
       "Ideal for equipment requiring secure insulation",

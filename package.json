@@ -1,0 +1,16 @@
+{
+  "name": "ampire-industries-website",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test:responsive": "playwright test",
+    "test:baseline": "SCREENSHOT_STAGE=baseline playwright test",
+    "test:responsive:final": "SCREENSHOT_STAGE=final playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.1"
+  }
+}
