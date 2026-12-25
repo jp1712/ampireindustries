@@ -2,24 +2,7 @@
 # Font & Color Variables
 # Help: https://bootstrapmade.com/color-system/
 --------------------------------------------------------------*/
-/* Fonts */
-:root {
-  --default-font: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
-  --heading-font: "Raleway", "Segoe UI", sans-serif;
-  --nav-font: "Inter", "Segoe UI", sans-serif;
-
-  --brand-primary: #5E1123;
-  --brand-primary-dark: #460B19;
-  --brand-secondary: #A88A4A;
-  --brand-highlight: #EEDA96;
-  --brand-surface: #F7F5F2;
-  --brand-surface-strong: #F1E6D0;
-  --brand-border: rgba(168, 138, 74, 0.35);
-  --brand-background: #FFFFFF;
-  --brand-text: #1F1F1F;
-  --brand-text-soft: #5C5C5C;
-  --brand-shadow: rgba(94, 17, 35, 0.12);
-}
+/* Brand and type tokens are centralized in brand-theme.css. */
 
 /* Product Detail small components */
 .quick-specs { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
@@ -71,8 +54,8 @@
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
 :root { 
   --background-color: var(--brand-background); /* Background color for the entire website, including individual sections */
-  --default-color: #2d2d2d; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: var(--brand-primary); /* Color for headings, subheadings and title throughout the website */
+  --default-color: var(--brand-text); /* Default color used for the majority of the text content across the entire website */
+  --heading-color: var(--brand-heading); /* Color for headings, subheadings and title throughout the website */
   --accent-color: var(--brand-primary); /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
   --accent-color-strong: var(--brand-primary-dark);
   --surface-color: var(--brand-surface); /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
@@ -92,15 +75,15 @@
 /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
 
 .light-background {
-  --background-color: #f8f4ee;
+  --background-color: #E7ECE8;
   --surface-color: #ffffff;
 }
 
 .dark-background {
-  --background-color: #1a0b14;
+  --background-color: var(--brand-footer);
   --default-color: #ffffff;
   --heading-color: #ffffff;
-  --surface-color: #4f1429;
+  --surface-color: #183D42;
   --contrast-color: #ffffff;
 }
 
@@ -125,7 +108,7 @@ a {
 }
 
 a:hover {
-  color: var(--accent-color-strong);
+  color: var(--brand-link-hover);
   text-decoration: none;
 }
 
@@ -342,7 +325,6 @@ h6 {
   min-width: 0;
   object-fit: cover;
   object-position: center;
-  transform: scale(1.12);
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
 }
 
@@ -414,7 +396,7 @@ h6 {
 /* Global Header on Scroll
 ------------------------------*/
 .scrolled .header {
-  --background-color: rgba(94, 17, 35, 0.94);
+  --background-color: rgba(16, 43, 48, 0.94);
 }
 
 /*--------------------------------------------------------------
@@ -827,7 +809,7 @@ h6 {
 }
 
 .footer .footer-newsletter .newsletter-form input[type=submit]:hover {
-  background: color-mix(in srgb, var(--accent-color), transparent 20%);
+  background: var(--brand-primary-dark);
 }
 
 .footer .copyright {
@@ -918,7 +900,7 @@ h6 {
 }
 
 .scroll-top:hover {
-  background-color: color-mix(in srgb, var(--accent-color), transparent 20%);
+  background-color: var(--brand-primary-dark);
   color: var(--contrast-color);
 }
 
@@ -2282,4 +2264,352 @@ section,
 /* Responsive */
 @media (max-width: 991px) {
   .pd-top { flex-direction: column; }
+}
+
+/* ==============================================================
+   Premium brand layer — Ampire Industries 2026
+   ============================================================== */
+:root {
+  --premium-radius-sm: 10px;
+  --premium-radius-md: 16px;
+  --premium-radius-lg: 24px;
+  --premium-shadow: 0 18px 45px rgba(61, 10, 22, 0.10);
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+p { line-height: 1.72; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+section, .section {
+  padding: clamp(72px, 7vw, 112px) 0;
+}
+
+.light-background {
+  --background-color: #F1EDE5;
+  --surface-color: #FFFFFF;
+}
+
+.dark-background {
+  --background-color: var(--brand-footer);
+  --default-color: #F7F5F0;
+  --heading-color: #FFFFFF;
+  --surface-color: #2A171E;
+}
+
+.header {
+  min-height: 76px;
+  border-bottom: 1px solid transparent;
+}
+
+.header.scrolled {
+  background: rgba(27, 16, 19, 0.96);
+  border-bottom-color: rgba(224, 199, 120, 0.18);
+  box-shadow: 0 10px 30px rgba(27, 16, 19, 0.12);
+  backdrop-filter: blur(14px);
+}
+
+.header .cta-btn,
+.header .cta-btn:focus {
+  border: 1px solid rgba(224, 199, 120, 0.85);
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 9px 20px;
+}
+
+.header .cta-btn:hover,
+.header .cta-btn:focus:hover {
+  background: var(--brand-highlight);
+  border-color: var(--brand-highlight);
+  color: var(--brand-primary-dark);
+}
+
+.navmenu a,
+.navmenu a:focus {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus {
+  color: var(--brand-highlight) !important;
+}
+
+.navmenu a:before {
+  height: 2px;
+  border-radius: 2px;
+  background: var(--brand-highlight);
+}
+
+.hero {
+  min-height: clamp(620px, 78vh, 820px);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(168, 138, 74, 0.22), transparent 24%),
+    radial-gradient(circle at 12% 82%, rgba(122, 42, 58, 0.32), transparent 30%),
+    linear-gradient(135deg, #1B1013 0%, #3D0A16 58%, #5E1123 100%);
+}
+
+.hero:before {
+  background:
+    linear-gradient(90deg, rgba(27, 16, 19, 0.48), rgba(27, 16, 19, 0.08)),
+    repeating-linear-gradient(135deg, transparent 0 68px, rgba(224, 199, 120, 0.035) 68px 69px);
+}
+
+.hero .container {
+  position: relative;
+  z-index: 3;
+  align-items: flex-start !important;
+  max-width: 1320px;
+  text-align: left;
+}
+
+.hero h2 {
+  max-width: 880px;
+  color: #FFFFFF;
+  font-size: clamp(3rem, 7vw, 6.8rem);
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+}
+
+.hero p {
+  max-width: 680px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  margin: 22px 0 0;
+}
+
+.btn-get-started,
+.header .cta-btn {
+  box-shadow: 0 10px 28px rgba(61, 10, 22, 0.12);
+}
+
+.btn-get-started {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--brand-highlight);
+  border-radius: 999px;
+  background: var(--brand-highlight);
+  color: var(--brand-primary-dark) !important;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 14px 26px;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-get-started:hover {
+  transform: translateY(-2px);
+  background: #F1D990;
+  box-shadow: 0 14px 34px rgba(224, 199, 120, 0.22);
+}
+
+.section-title {
+  padding-bottom: 44px;
+}
+
+.section-title h2 {
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  color: var(--brand-primary-soft);
+}
+
+.section-title h2::after {
+  width: 56px;
+  height: 2px;
+  background: var(--brand-secondary);
+  margin: 0 0 4px 12px;
+}
+
+.section-title p,
+.services-subtitle {
+  color: var(--brand-heading) !important;
+  font-family: var(--heading-font);
+  font-size: clamp(1.8rem, 3.2vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+}
+
+.about-placeholder,
+.service-card,
+.portfolio-item,
+.contact .info-item,
+.card {
+  border-radius: var(--premium-radius-md);
+}
+
+.about-placeholder {
+  border: 1px solid var(--brand-border);
+  background:
+    linear-gradient(135deg, rgba(94, 17, 35, 0.08), transparent 55%),
+    #ECE5D8;
+  box-shadow: var(--premium-shadow);
+}
+
+.service-card {
+  min-height: 310px;
+  border: 1px solid rgba(168, 138, 74, 0.20);
+  background: #FFFFFF;
+  box-shadow: 0 12px 35px rgba(61, 10, 22, 0.07);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(168, 138, 74, 0.48);
+  box-shadow: 0 22px 48px rgba(61, 10, 22, 0.12);
+}
+
+.service-icon {
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.service-card h4,
+.portfolio-item h4,
+.contact h3 {
+  color: var(--brand-heading);
+}
+
+.portfolio-item {
+  border: 1px solid var(--brand-border);
+  background: #FFFFFF;
+  box-shadow: 0 12px 34px rgba(61, 10, 22, 0.08);
+}
+
+.portfolio-item:hover {
+  box-shadow: 0 24px 52px rgba(61, 10, 22, 0.14);
+}
+
+.contact .info-item {
+  border: 1px solid var(--brand-border);
+  background: #FFFFFF;
+  box-shadow: 0 10px 28px rgba(61, 10, 22, 0.06);
+}
+
+.contact .php-email-form {
+  border-radius: var(--premium-radius-lg);
+  border: 1px solid var(--brand-border);
+  background: #FFFFFF;
+  box-shadow: var(--premium-shadow);
+}
+
+.contact input,
+.contact textarea,
+.contact select {
+  border-radius: var(--premium-radius-sm) !important;
+  border-color: var(--brand-border) !important;
+}
+
+.contact input:focus,
+.contact textarea:focus,
+.contact select:focus {
+  border-color: var(--brand-secondary) !important;
+  box-shadow: 0 0 0 3px rgba(168, 138, 74, 0.12) !important;
+}
+
+button, .btn, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-highlight) !important;
+  outline-offset: 3px;
+}
+
+.footer {
+  --background-color: var(--brand-footer);
+  --default-color: #EDE7E0;
+  --heading-color: #FFFFFF;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(168, 138, 74, 0.12), transparent 24%),
+    var(--brand-footer);
+  border-top: 1px solid rgba(224, 199, 120, 0.16);
+}
+
+.footer .footer-top {
+  border-top: 0;
+}
+
+.footer h4 {
+  color: #FFFFFF;
+}
+
+.footer a {
+  color: #DAD1C7;
+}
+
+.footer a:hover {
+  color: var(--brand-highlight);
+}
+
+.footer .social-links a {
+  border-color: rgba(224, 199, 120, 0.28);
+  color: #E8DFD4;
+}
+
+.footer .social-links a:hover {
+  border-color: var(--brand-highlight);
+  color: var(--brand-highlight);
+}
+
+.footer .copyright {
+  border-top-color: rgba(224, 199, 120, 0.14);
+}
+
+.product-hero,
+.pd-hero {
+  background:
+    linear-gradient(135deg, #F7F5F0 0%, #EEE7DA 100%);
+  border-bottom: 1px solid var(--brand-border);
+}
+
+.product-gallery,
+.pd-gallery-main,
+.card#product-summary-card,
+.product-details-sections section {
+  border: 1px solid var(--brand-border);
+  border-radius: var(--premium-radius-md);
+  box-shadow: 0 12px 32px rgba(61, 10, 22, 0.07);
+}
+
+.card#product-summary-card,
+.product-details-sections section {
+  background: #FFFFFF;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 991px) {
+  section, .section { padding: 64px 0; }
+  .hero { min-height: 660px; }
+  .hero .container { align-items: center !important; text-align: center; }
+  .hero h2 { font-size: clamp(2.8rem, 11vw, 5.2rem); }
+}
+
+@media (max-width: 575px) {
+  section, .section { padding: 52px 0; }
+  .hero { min-height: 580px; }
+  .hero h2 { font-size: clamp(2.45rem, 13vw, 4rem); }
+  .section-title { padding-bottom: 32px; }
+  .header .logo { width: 112px; min-width: 112px; }
 }

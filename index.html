@@ -74,7 +74,7 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- Vendor CSS Files -->
@@ -88,14 +88,13 @@
   <link href="assets/css/main.css" rel="stylesheet">
   <style>
     /* Portfolio card enhancements */
-    :root{ --brand-green:#5E1123; --brand-gold:#A88A4A; }
     .portfolio-item {
       position: relative;
       overflow: hidden;
       border-radius: 18px;
-      border: 1px solid rgba(168, 138, 74, 0.18);
-      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(247,245,242,0.96) 100%);
-      box-shadow: 0 12px 28px rgba(94, 17, 35, 0.08);
+      border: 1px solid rgba(94, 17, 35, 0.16);
+      background: linear-gradient(180deg, #FFFEFA 0%, #F8F6F1 100%);
+      box-shadow: 0 12px 28px rgba(70, 11, 25, 0.08);
       transition: transform .18s cubic-bezier(.2,.9,.3,1), box-shadow .18s ease, border-color .18s ease;
     }
     .portfolio-item .portfolio-media { display: block; text-decoration: none; }
@@ -111,13 +110,13 @@
     .portfolio-item:hover img { transform: scale(1.04); filter: saturate(1.12) contrast(1.05); }
     .portfolio-item:hover {
       transform: translateY(-6px);
-      box-shadow: 0 22px 42px rgba(94, 17, 35, .12);
-      border-color: rgba(168, 138, 74, 0.38);
+      box-shadow: 0 22px 42px rgba(70, 11, 25, .14);
+      border-color: rgba(168, 138, 74, 0.48);
     }
     .portfolio-item--coming-soon {
       display: flex;
       flex-direction: column;
-      background: linear-gradient(180deg, rgba(248,245,241,0.98) 0%, rgba(241,236,228,0.98) 100%);
+      background: linear-gradient(180deg, #FFFEFA 0%, #F1EBDD 100%);
     }
     .portfolio-item--coming-soon .portfolio-placeholder {
       display: flex;
@@ -126,8 +125,8 @@
       min-height: 280px;
       padding: 1.5rem;
       border-radius: 18px 18px 0 0;
-      background: linear-gradient(135deg, rgba(94,17,35,0.95), rgba(168,138,74,0.85));
-      border-bottom: 1px solid rgba(168, 138, 74, 0.25);
+      background: linear-gradient(135deg, #5E1123, #7A2A3A);
+      border-bottom: 1px solid rgba(238, 218, 150, 0.35);
     }
     .portfolio-item--coming-soon .portfolio-placeholder__badge {
       display: inline-flex;
@@ -137,7 +136,7 @@
       border-radius: 999px;
       border: 1px solid rgba(255,255,255,0.28);
       background: rgba(255,255,255,0.08);
-      color: #f7f0d8;
+      color: #F5EAD0;
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.14em;
@@ -150,12 +149,12 @@
       bottom: auto;
       padding: 18px 18px 14px;
       border-radius: 0 0 18px 18px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(247,244,241,0.98) 100%);
+      background: linear-gradient(180deg, #FFFEFA 0%, #F8F6F1 100%);
       color: var(--brand-primary);
       box-shadow: none;
     }
     .portfolio-info h4 { margin: 0 0 6px; font-size: 1.16rem; font-weight:700; color: var(--brand-primary); }
-    .portfolio-info p { margin: 0; font-size: 0.88rem; line-height: 1.5; opacity: 1; color: rgba(49, 36, 39, 0.72); }
+    .portfolio-info p { margin: 0; font-size: 0.88rem; line-height: 1.5; opacity: 1; color: #526467; }
     .portfolio-item[data-aos] { opacity: 0; transform: translateY(10px); }
     @media (max-width: 767px) { .portfolio-item img { height: 200px; } .portfolio-item--coming-soon .portfolio-placeholder { min-height: 200px; } }
 
@@ -163,8 +162,8 @@
       position: relative;
       overflow: hidden;
       background:
-        linear-gradient(115deg, rgba(13, 5, 8, 0.92) 0%, rgba(94, 17, 35, 0.86) 42%, rgba(168, 138, 74, 0.36) 100%),
-        linear-gradient(135deg, #150911 0%, #5E1123 30%, #7D1834 58%, #A88A4A 100%);
+        linear-gradient(115deg, rgba(42, 16, 23, 0.88) 0%, rgba(94, 17, 35, 0.78) 55%, rgba(122, 42, 58, 0.48) 100%),
+        linear-gradient(135deg, #2A1017 0%, #5E1123 60%, #7A2A3A 100%);
       box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
     }
 
@@ -221,7 +220,7 @@
         linear-gradient(135deg, rgba(94, 17, 35, 0.88), rgba(168, 138, 74, 0.46)),
         linear-gradient(120deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
       border: 1px solid rgba(238, 218, 150, 0.35);
-      box-shadow: 0 18px 42px rgba(94, 17, 35, 0.12);
+      box-shadow: 0 18px 42px rgba(70, 11, 25, 0.14);
     }
 
     .about-placeholder--large {
@@ -284,9 +283,9 @@
       min-height: 220px;
       border-radius: 1.15rem;
       border: 1px solid rgba(168, 138, 74, 0.28);
-      background: linear-gradient(135deg, rgba(35, 12, 19, 0.96), rgba(94, 17, 35, 0.88));
+      background: linear-gradient(135deg, rgba(37, 18, 24, 0.96), rgba(94, 17, 35, 0.88));
       overflow: hidden;
-      box-shadow: 0 14px 30px rgba(94, 17, 35, 0.10);
+      box-shadow: 0 14px 30px rgba(70, 11, 25, 0.10);
     }
 
     .about-video-placeholder::before {
@@ -373,6 +372,7 @@
       }
     }
   </style>
+  <link href="assets/css/brand-theme.css" rel="stylesheet">
 
 </head>
 
@@ -1043,7 +1043,7 @@
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="index.html" class="logo d-flex align-items-center">
-            <span class="sitename">Ampire Industries</span>
+            <span class="sitename">Ampire <strong>Industries</strong></span>
           </a>
           <div class="footer-contact pt-3">
             <p>R.S NO. 1394 AT: GHUMASAN, TA: KADI</p>
@@ -1054,25 +1054,25 @@
           
         </div>
 
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Useful Links</h4>
+        <div class="col-lg-4 col-md-6 footer-links">
+          <h4>Explore</h4>
           <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Home</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">About us</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Services</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Terms of service</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Privacy policy</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html#hero">Home</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html#about">About Ampire</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html#services">Our Services</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html#portfolio">Products</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html#contact">Contact &amp; Enquiries</a></li>
           </ul>
         </div>
 
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Our Services</h4>
+        <div class="col-lg-4 col-md-6 footer-links">
+          <h4>Products &amp; Solutions</h4>
           <ul>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Web Design</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Web Development</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Product Management</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Marketing</a></li>
-            <li><i class="bi bi-chevron-right"></i> <a href="#">Graphic Design</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="product-detail.html?id=1">Bare Rectangular Strip &amp; Wire</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="product-detail.html?id=2">Double Fibreglass Covered Wire</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="product-detail.html?id=3">Enamelled Strip &amp; Wire</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="product-detail.html?id=4">Paper Covered Wire</a></li>
+            <li><i class="bi bi-chevron-right"></i> <a href="index.html#contact">Request a Quote</a></li>
           </ul>
         </div>
       </div>
